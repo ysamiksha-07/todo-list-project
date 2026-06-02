@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block body %}
+ <div class="b">
+          <form action="/" method='POST'><u><h2>Add Your TO_DOOS</h2></u><br>
+    <label  style="font-size:20px; font-family:cursive">Todo Title:&nbsp;</label><br>
+    <input name="title" type="text"><br>
+<label  style="font-size:20px; font-family:cursive">Todo Discription:&nbsp;</label><br>
+    <input name="description" type="text"><br><br>
+<center> 
+    <button type="submit" style="font-size:20px; font-family:cursive">Submit</button></center>
+</form>
+ </div>
+  <h2>Your To-Dos</h2>
+<div class="c">
+        {% if alltodo|length==0 %}
+          <div class="alert alert-info" role="alert">
+            No todos found.please add you todo</div>
+        {% else %}
+        <table  class="table"  class="table table-hover">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 150px;">S.no </th>
+              <th scope="col" style="width: 150px;">Title </th>
+              <th scope="col" style="width: 150px;">Description </th>
+              <th scope="col" style="width: 150px;">Date </th>
+              <th scope="col" style="width: 150px;">Action </th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for todo in alltodo %}
+            <tr>
+              <td>{{loop.index}}</td>
+              <td>{{todo.title}}</td>
+              <td>{{todo.desc}}</td>
+              <td>{{todo.date_created}}</td>
+              <td>
+                <a href="/delete/{{todo.sno}}" type="button" class="btn btn-outline-success btn-sm mx-1">delete</a>
+                <a href="/update/{{todo.sno}}" type="button" class="btn btn-outline-success btn-sm mx-1">Update</a>
+              </td>
+            </tr>
+             {% endfor %}
+          </tbody>
+        </table>
+       
+        {% endif %}
+    
+</div>
+{% endblock body %}

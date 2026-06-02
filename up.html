@@ -1,0 +1,15 @@
+{% extends'base.html' %}
+{% block body %}
+
+<div class="b">
+          <form action="/update/{{Todo.sno}}" method='POST'><u><h2>Update Your TO_DOOS</h2></u><br>
+    <label  style="font-size:20px; font-family:cursive">Todo Title:&nbsp;</label><br>
+    <input name="title" type="text" value='{{Todo.title}}'><br>
+<label  style="font-size:20px; font-family:cursive">Todo Discription:&nbsp;</label><br>
+    <input name="description"  type="text" value='{{Todo.desc}}'><br><br>
+<center> 
+    <button type="submit" style="font-size:20px; font-family:cursive">Update</button></center>
+</form>
+ </div>
+{% endblock %}
+
